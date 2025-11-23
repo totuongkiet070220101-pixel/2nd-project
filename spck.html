@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGame Store - Thế Giới Game Đỉnh Cao</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron cho tiêu đề, Roboto cho nội dung -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --bg-dark: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            background-color: var(--bg-dark);
+            overflow-x: hidden;
+        }
+
+        /* Background động */
+        .fixed-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
+        }
+        
+        /* Lớp phủ tối để làm nổi bật chữ */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.8), rgba(10,10,10,0.95));
+        }
+
+        h1, h2, h3, .logo-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Hiệu ứng Neon */
+        .neon-text {
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+        .neon-border {
+            box-shadow: 0 0 10px var(--neon-purple);
+            border: 1px solid var(--neon-purple);
+        }
+
+        /* Hiệu ứng Glassmorphism */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hover Card Effect */
+        .game-card {
+            transition: all 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+
+        /* Ẩn hiện trang */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-purple);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Background Background -->
+    <div class="fixed-bg"></div>
+    <div class="overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 glass-panel border-b border-gray-800">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" onclick="showPage('home')" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <i class="fa-solid fa-gamepad text-3xl text-cyan-400 neon-text"></i>
+                <span class="self-center text-2xl font-bold whitespace-nowrap logo-font tracking-wider">CYBER<span class="text-purple-500">STORE</span></span>
+            </a>
+            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-400 rounded-lg md:hidden hover:bg-gray-700 focus:outline-none" aria-controls="navbar-default" aria-expanded="false">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-700 rounded-lg md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
+                    <li><a href="#" onclick="showPage('home')" class="nav-link block py-2 px-3 text-cyan-400 md:p-0 hover:text-white transition" aria-current="page">Trang Chủ</a></li>
+                    <li><a href="#" onclick="showPage('categories')" class="nav-link block py-2 px-3 text-gray-300 md:p-0 hover:text-purple-400 transition">Danh Mục</a></li>
+                    <li><a href="#" onclick="showPage('about')" class="nav-link block py-2 px-3 text-gray-300 md:p-0 hover:text-purple-400 transition">Giới Thiệu</a></li>
+                    <li><a href="#" onclick="showPage('contact')" class="nav-link block py-2 px-3 text-gray-300 md:p-0 hover:text-purple-400 transition">Liên Hệ</a></li>
+                    <li>
+                        <a href="#" class="block py-2 px-3 text-white bg-purple-600 rounded md:bg-transparent md:text-purple-400 md:p-0 md:border md:border-purple-500 md:px-3 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fa-solid fa-cart-shopping"></i> (0)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 pb-10 px-4 md:px-8 max-w-screen-xl mx-auto min-h-screen flex flex-col justify-center">
+
+        <!-- 1. TRANG CHỦ (HOME) -->
+        <section id="home" class="page-section active">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                        KHÁM PHÁ THẾ GIỚI CỦA RIÊNG BẠN <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 neon-text">GAME ĐỈNH CAO</span>
+                    </h1>
+                    <p class="text-gray-400 mb-8 text-lg">Trải nghiệm những tựa game bom tấn mới nhất với đồ họa siêu thực. Giảm giá lên đến 50% cho thành viên mới.</p>
+                    <div class="flex gap-4">
+                        <button onclick="showPage('categories')" class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full font-bold hover:scale-105 transition transform shadow-lg shadow-cyan-500/50">
+                            MUA NGAY
+                        </button>
+                        <button onclick="showDetail('Cyber War 2077', '990.000đ', 'https: //images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop')" class="px-8 py-3 glass-panel rounded-full font-bold hover:bg-white/10 transition border border-white/20">
+                            XEM CHI TIẾT
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg blur opacity-75"></div>
+                    <div class="relative glass-panel p-2 rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1000&auto=format&fit=crop" alt="Featured Game" class="rounded w-full object-cover h-[400px]">
+                        <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-2 rounded border-l-4 border-cyan-400">
+                            <h3 class="font-bold text-xl">CYBER WAR 2077</h3>
+                            <p class="text-cyan-400">Top #1 Trending</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Section -->
+            <div class="mt-20">
+                <h2 class="text-3xl font-bold mb-8 border-b border-gray-700 pb-4"><span class="text-purple-500">#</span> GAME BÁN CHẠY</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-panel p-4 rounded-xl game-card cursor-pointer" onclick="showDetail('Elden Souls', '1.200.000đ', 'https: //images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-4" alt="Game 1">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-lg">Elden Souls</h3>
+                                <p class="text-gray-400 text-sm">RPG / Action</p>
+                            </div>
+                            <span class="text-cyan-400 font-bold">1.200.000đ</span>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="glass-panel p-4 rounded-xl game-card cursor-pointer" onclick="showDetail('Space Racer X', '500.000đ', 'https: //images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=800&auto=format&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=800&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-4" alt="Game 2">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-lg">Space Racer X</h3>
+                                <p class="text-gray-400 text-sm">Racing / Sci-fi</p>
+                            </div>
+                            <span class="text-cyan-400 font-bold">500.000đ</span>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="glass-panel p-4 rounded-xl game-card cursor-pointer" onclick="showDetail('Zombie Hunter', '850.000đ', 'https: //images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop')">
+                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=800&auto=format&fit=crop" class="w-full h-48 object-cover rounded-lg mb-4" alt="Game 3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                
+                                
+                                <p class="text-gray-400 text-sm">Horror / Survival</p>
+
+                            </div>
+                            <span class="text-cyan-400 font-bold">850.000đ</span>
+                            
+                        </div>
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1723420/capsule_616x353.jpg?t=1678866795" alt="error">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DANH MỤC (CATEGORIES) -->
+        <section id="categories" class="page-section">
+            <h2 class="text-4xl font-bold text-center mb-12">DANH MỤC <span class="text-cyan-400">TRÒ CHƠI</span></h2>
+            
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <button class="px-6 py-2 rounded-full bg-purple-600 text-white font-bold shadow-lg shadow-purple-500/50" 
+                
+                >Tất Cả</button>
+                <button class="px-6 py-2 rounded-full glass-panel hover:bg-white/10 transition">Hành Động</button>
+                <button class="px-6 py-2 rounded-full glass-panel hover:bg-white/10 transition">Nhập Vai</button>
+                <button class="px-6 py-2 rounded-full glass-panel hover:bg-white/10 transition">Chiến Thuật</button>
+                <button class="px-6 py-2 rounded-full glass-panel hover:bg-white/10 transition">Thể Thao</button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Loop these cards via JS in a real app, here hardcoded for demo -->
+                <div class="glass-panel p-3 rounded-lg hover:border-cyan-400 border border-transparent transition group cursor-pointer" onclick="showDetail('Cyber War 2077', '990.000đ', 'https: //images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop')">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <img src="https://images.gog-statics.com/373a2f94eb35e1fb653999a3620c78d94f17d9db50191596a61c8a566374e3b7.jpg" class="w-full h-40 object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold truncate">War Of The Ancient Roman Gods</h4>
+                    <div class="flex justify-between text-sm mt-2">
+                        <span class="text-gray-400">Action</span>
+                        <span class="text-cyan-400">990k</span>
+                    </div>
+
+                </div>
+
+                <div class="glass-panel p-3 rounded-lg hover:border-cyan-400 border border-transparent transition group cursor-pointer" onclick="showDetail('Fantasy World', '450.000đ', 'https://images.unsplash.com/photo-1533237261810-d2c67b3c1007?q=80&w=800&auto=format&fit=crop')">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1723420/capsule_616x353.jpg?t=1678866795" class="w-full h-40 object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold truncate">Fantasy World</h4>
+                    <div class="flex justify-between text-sm mt-2">
+                        <span class="text-gray-400">RPG</span>
+                        <span class="text-cyan-400">550k</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-3 rounded-lg hover:border-cyan-400 border border-transparent transition group cursor-pointer" onclick="showDetail('Neon Racer', '300.000đ', 'https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?q=80&w=800&auto=format&fit=crop')">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <img src="data:image/jpeg;base64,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" class="w-full h-40 object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold truncate">Asphalt 8</h4>
+                    <div class="flex justify-between text-sm mt-2">
+                        <span class="text-gray-400">Racing</span>
+                        <span class="text-cyan-400">900k</span>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-3 rounded-lg hover:border-cyan-400 border border-transparent transition group cursor-pointer" onclick="showDetail('Dark Souls III', '1.100.000đ', 'https: //images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop')">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <img src="https://cdn1.epicgames.com/spt-assets/9e85997cf2ed435ebade8a0f6639af03/devour-offer-9i025.jpg", alt="error", class="w-full h-40 object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h4 class="font-bold truncate">Devour (Dark Souls III)</h4>
+                    <div class="flex justify-between text-sm mt-2">
+                        <span class="text-gray-400">Hardcore</span>
+                        <span class="text-cyan-400">1.1tr</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CHI TIẾT SẢN PHẨM (PRODUCT DETAIL) -->
+        <section id="product" class="page-section">
+            <button onclick="showPage('categories')" class="mb-6 text-gray-400 hover:text-white flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại danh mục
+            </button>
+            
+            <div class="glass-panel rounded-2xl p-6 md:p-10">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="relative">
+                        <img id="detail-img" src="" class="w-full rounded-xl shadow-2xl shadow-cyan-500/20 border border-gray-700">
+                        <!-- Thumnails nhỏ (demo) -->
+                        <div class="grid grid-cols-4 gap-2 mt-4">
+                            <div class="h-16 bg-gray-700 rounded cursor-pointer hover:border hover:border-cyan-400"></div>
+                            <div class="h-16 bg-gray-700 rounded cursor-pointer hover:border hover:border-cyan-400"></div>
+                            <div class="h-16 bg-gray-700 rounded cursor-pointer hover:border hover:border-cyan-400"></div>
+                            <div class="h-16 bg-gray-700 rounded cursor-pointer hover:border hover:border-cyan-400"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 id="detail-title" class="text-4xl font-bold mb-2">TÊN GAME</h1>
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="bg-purple-600 text-xs font-bold px-3 py-1 rounded">HÀNH ĐỘNG</span>
+                            <div class="flex text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-gray-400 text-sm">(120 đánh giá)</span>
+                        </div>
+                        
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Khám phá thế giới mở rộng lớn, nơi mọi quyết định của bạn đều ảnh hưởng đến cốt truyện. Đồ họa Ray-tracing đỉnh cao cùng âm thanh vòm sống động.
+                        </p>
+                        
+                        <div class="mb-8">
+                            <p class="text-gray-400 text-sm mb-1">Giá bán:</p>
+                            <p id="detail-price" class="text-4xl font-bold text-cyan-400">0đ</p>
+                        </div>
+                        
+                        <!-- Cấu hình yêu cầu (Giả lập) -->
+                        <div class="bg-black/30 p-4 rounded-lg mb-8 border border-gray-700">
+                            <h4 class="font-bold mb-2 text-sm text-gray-400">CẤU HÌNH ĐỀ NGHỊ</h4>
+                            <ul class="text-sm space-y-1">
+                                <li><span class="text-gray-500">CPU:</span> Intel Core i7 / Ryzen 7</li>
+                                <li><span class="text-gray-500">RAM:</span> 16GB</li>
+                                <li><span class="text-gray-500">GPU:</span> RTX 3060 / RX 6700</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button class="flex-1 bg-cyan-500 hover:bg-cyan-600 text-black font-bold py-4 rounded-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> THÊM VÀO GIỎ
+                            </button>
+                            <button class="w-14 h-14 glass-panel rounded-lg flex items-center justify-center text-red-500 hover:bg-red-500 hover:text-white transition">
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GIỚI THIỆU (ABOUT) -->
+        <section id="about" class="page-section">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">VỀ <span class="text-purple-500">CYBER STORE</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Chúng tôi không chỉ bán game, chúng tôi bán những giấc mơ và những cuộc phiêu lưu vĩ đại.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition">
+                    <div class="w-16 h-16 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-medal text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Chất Lượng Số 1</h3>
+                    <p class="text-gray-400 text-sm">Cam kết key game bản quyền chính hãng 100% từ các nhà phát hành.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-headset text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Hỗ Trợ 24/7</h3>
+                    <p class="text-gray-400 text-sm">Đội ngũ kỹ thuật viên sẵn sàng hỗ trợ cài đặt bất kể ngày đêm.</p>
+                </div>
+                <div class="glass-panel p-8 rounded-xl text-center hover:bg-white/5 transition">
+                    <div class="w-16 h-16 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-bolt text-2xl text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Giao Dịch Tốc Độ</h3>
+                    <p class="text-gray-400 text-sm">Nhận key game ngay lập tức sau khi thanh toán thành công.</p>
+                </div>
+            </div>
+
+            <!-- Team Section (Demo) -->
+            <div class="mt-16">
+                <div class="glass-panel p-8 rounded-xl flex flex-col md:flex-row items-center gap-8">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop" class="w-32 h-32 rounded-full object-cover border-2 border-cyan-400">
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold">Sứ Mệnh Của Chúng Tôi</h3>
+                        <p class="text-gray-300 mt-2">"Kết nối cộng đồng game thủ Việt Nam với nền công nghiệp game thế giới thông qua dịch vụ uy tín và giá cả hợp lý nhất."</p>
+                        <p class="text-cyan-400 font-bold mt-2">- CEO CyberStore</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LIÊN HỆ (CONTACT) -->
+        <section id="contact" class="page-section">
+            <div class="grid md:grid-cols-2 gap-10">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">LIÊN HỆ <span class="text-cyan-400">HỖ TRỢ</span></h2>
+                    <p class="text-gray-400 mb-8">Có câu hỏi? Điền vào biểu mẫu và đội ngũ của chúng tôi sẽ liên hệ lại với bạn trong vòng 24 giờ.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 glass-panel p-4 rounded-lg">
+                            <i class="fa-solid fa-location-dot text-purple-400 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold">Địa chỉ</h4>
+                                <p class="text-gray-400 text-sm">123 Đường Gaming, Quận 1, TP.HCM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 glass-panel p-4 rounded-lg">
+                            <i class="fa-solid fa-phone text-purple-400 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold">Hotline</h4>
+                                <p class="text-gray-400 text-sm">1900 1234 567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 glass-panel p-4 rounded-lg">
+                            <i class="fa-solid fa-envelope text-purple-400 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-400 text-sm">support@cyberstore.vn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-2xl">
+                    <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm.');">
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2 text-gray-300">Họ và tên</label>
+                            <input type="text" class="w-full bg-black/40 border border-gray-700 rounded p-3 text-white focus:border-cyan-400 focus:outline-none transition" placeholder="Nhập tên của bạn">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2 text-gray-300">Email</label>
+                            <input type="email" class="w-full bg-black/40 border border-gray-700 rounded p-3 text-white focus:border-cyan-400 focus:outline-none transition" placeholder="email@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold mb-2 text-gray-300">Nội dung</label>
+                            <textarea class="w-full bg-black/40 border border-gray-700 rounded p-3 text-white h-32 focus:border-cyan-400 focus:outline-none transition" placeholder="Bạn cần hỗ trợ gì?"></textarea>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold py-3 rounded hover:opacity-90 transition shadow-lg shadow-purple-500/30">
+                            GỬI TIN NHẮN
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel border-t border-gray-800 mt-auto">
+        <div class="max-w-screen-xl mx-auto p-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <span class="text-2xl font-bold logo-font">CYBER<span class="text-purple-500">STORE</span></span>
+                    <p class="text-gray-500 text-sm mt-2">© 2023 CyberStore. All Rights Reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 text-xl transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 text-xl transition"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 text-xl transition"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 text-xl transition"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Hàm chuyển đổi giữa các trang (Section)
+        function showPage(pageId) {
+            // 1. Ẩn tất cả các section
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. Hiện section được chọn
+            const activeSection = document.getElementById(pageId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+            
+            // 3. Cập nhật trạng thái Active trên menu (Optional)
+            window.scrollTo(0, 0);
+        }
+
+        // Hàm hiển thị chi tiết sản phẩm (Mô phỏng dữ liệu động)
+        function showDetail(title, price, imgUrl) {
+            // Cập nhật dữ liệu vào trang chi tiết
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-price').innerText = price;
+            document.getElementById('detail-img').src = imgUrl;
+
+            // Chuyển sang trang chi tiết
+            showPage('product');
+        }
+    </script>
+</body>
+</html>
